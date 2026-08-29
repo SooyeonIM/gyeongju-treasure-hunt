@@ -2,6 +2,9 @@
 
 현장학습용 개인 완주형 GPS 보물찾기 PWA. 빌드 도구 없는 순수 HTML/CSS/JS.
 
+**배포 URL**: https://sooyeonim.github.io/gyeongju-treasure-hunt/
+(GPS/카메라 권한이 필요하므로 스마트폰에서 위 주소로 접속 후 "홈 화면에 추가"로 설치해 사용하세요.)
+
 ## 로컬에서 실행하기
 
 GPS/카메라 API는 `https://` 또는 `localhost`에서만 동작하므로 파일을 그냥 더블클릭해 열면
