@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>경주 보물탐지기</title>
+<meta name="theme-color" content="#ff4d4d" />
+<meta name="description" content="현장학습용 개인 완주형 경주 보물탐지기" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/radar.css" />
+<link rel="stylesheet" href="css/cards.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <h1>🗺️ 경주 보물탐지기</h1>
+  <div class="mode-tabs" role="tablist">
+    <button id="tab-test" class="mode-tab is-active" data-mode="test" role="tab" aria-selected="true">부산 테스트</button>
+    <button id="tab-gyeongju" class="mode-tab" data-mode="gyeongju" role="tab" aria-selected="false">경주 실전</button>
+  </div>
+</header>
+
+<main>
+  <section class="radar-section">
+    <div id="radar" class="radar">
+      <div class="radar-rings"></div>
+      <div class="radar-sweep"></div>
+      <div class="radar-center"></div>
+    </div>
+    <p id="radar-status" class="radar-status">GPS 신호를 찾는 중...</p>
+    <p id="distance-text" class="distance-text">보물까지 거리 확인 중...</p>
+  </section>
+
+  <section class="card-grid" id="card-grid" aria-label="유적지 도감"></section>
+</main>
+
+<div id="unlock-popup" class="popup hidden" role="dialog" aria-modal="true">
+  <div class="popup-box">
+    <p class="popup-eyebrow">보물 발견!</p>
+    <h2 id="popup-title"></h2>
+    <p id="popup-direction" class="popup-direction"></p>
+    <p id="popup-quest" class="popup-quest"></p>
+    <button id="popup-close" class="btn btn-primary">확인!</button>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

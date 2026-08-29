@@ -1,0 +1,124 @@
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  padding: 1rem 0 2rem;
+}
+
+@media (min-width: 560px) {
+  .card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.site-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 2px solid var(--purple);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 6px 16px var(--shadow);
+  overflow: hidden;
+}
+
+.site-card.is-locked {
+  border-color: #444;
+}
+
+.site-card.is-unlocked {
+  border-color: var(--yellow);
+}
+
+.site-card.is-stamped {
+  border-color: var(--teal);
+}
+
+.card-silhouette {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: #000;
+  color: var(--cream);
+  font-size: 1.6rem;
+  font-weight: 900;
+  margin-bottom: 0.6rem;
+}
+
+.site-card.is-locked .card-silhouette {
+  background: #000;
+}
+
+.site-card:not(.is-locked) .card-silhouette {
+  display: none;
+}
+
+.card-name {
+  font-size: 1.05rem;
+  margin: 0 0 0.3rem;
+}
+
+.site-card.is-locked .card-name {
+  color: #888;
+}
+
+.card-quest {
+  font-size: 0.88rem;
+  color: var(--orange);
+  margin: 0 0 0.7rem;
+}
+
+.card-photo {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.7rem;
+}
+
+.card-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card-summary {
+  margin: 0 0 0.8rem;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--cream);
+  line-height: 1.5;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.card-actions .btn {
+  flex: 1;
+  min-width: 100px;
+  text-align: center;
+}
+
+.photo-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.stamp-badge {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  background: var(--teal);
+  color: var(--bg-deep);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+}

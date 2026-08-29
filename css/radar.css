@@ -1,0 +1,86 @@
+.radar-section {
+  text-align: center;
+  padding: 1.2rem 0 0.8rem;
+}
+
+.radar {
+  --radar-color: #06d6a0;
+  --radar-speed: 4s;
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6, 214, 160, 0.15), var(--bg-deep) 70%);
+  border: 3px solid var(--radar-color);
+  overflow: hidden;
+  box-shadow: 0 0 24px rgba(6, 214, 160, 0.35);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.radar-rings {
+  position: absolute;
+  inset: 0;
+}
+
+.radar-rings::before,
+.radar-rings::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255, 243, 224, 0.25);
+  border-radius: 50%;
+}
+
+.radar-rings::before {
+  inset: 18%;
+}
+
+.radar-rings::after {
+  inset: 38%;
+}
+
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 300deg,
+    var(--radar-color) 358deg,
+    transparent 360deg
+  );
+  animation: radar-spin var(--radar-speed) linear infinite;
+}
+
+.radar-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: var(--yellow);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--yellow);
+}
+
+@keyframes radar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-status {
+  margin: 0.9rem 0 0.2rem;
+  font-size: 0.85rem;
+  color: var(--purple);
+}
+
+.distance-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--yellow);
+  margin: 0.2rem 0 0;
+  text-shadow: 0 2px 6px var(--shadow);
+}
