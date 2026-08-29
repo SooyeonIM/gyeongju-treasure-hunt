@@ -19,7 +19,7 @@ export function showGpsError(message) {
 export function showAllUnlocked() {
   statusEl.textContent = "이 모드의 보물을 모두 찾았습니다!";
   distanceEl.textContent = "🎉 완주 축하합니다 🎉";
-  radarEl.style.setProperty("--radar-color", "#ffb703");
+  radarEl.style.setProperty("--radar-color", "#ffd93d");
   radarEl.style.setProperty("--radar-speed", "6s");
 }
 
@@ -31,6 +31,6 @@ export function updateRadar(nearestSiteName, distanceM) {
   const speed = MIN_SPEED_S + ratio * (MAX_SPEED_S - MIN_SPEED_S);
   radarEl.style.setProperty("--radar-speed", `${speed}s`);
 
-  const color = distanceM <= 200 ? "#ff4d4d" : distanceM <= 600 ? "#ffb703" : "#06d6a0";
+  const color = distanceM <= 200 ? "#ff4f9a" : distanceM <= 600 ? "#ff9d3d" : "#3de8b0";
   radarEl.style.setProperty("--radar-color", color);
 }

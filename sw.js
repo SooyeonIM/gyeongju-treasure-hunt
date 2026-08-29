@@ -1,4 +1,4 @@
-const CACHE_NAME = "treasure-hunt-v1";
+const CACHE_NAME = "treasure-hunt-v2";
 const APP_SHELL = [
   "./",
   "./index.html",

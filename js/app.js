@@ -31,7 +31,8 @@ const handlers = {
     refresh();
   },
   onPlayTts(site) {
-    speak(`${site.name}. ${site.summary3Lines.join(" ")}`);
+    const lines = site.summary3Lines || site.blurb || [];
+    speak(`${site.name}. ${lines.join(" ")}`);
   },
 };
 

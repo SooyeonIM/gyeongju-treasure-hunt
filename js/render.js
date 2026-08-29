@@ -1,4 +1,5 @@
 import { getSiteState } from "./stamp.js";
+import { REFERENCE_SITES } from "./data/sites.js";
 
 function buildCard(site, state, handlers) {
   const card = document.createElement("article");
@@ -87,10 +88,52 @@ function buildCard(site, state, handlers) {
   return card;
 }
 
+function buildReferenceCard(ref, handlers) {
+  const card = document.createElement("article");
+  card.className = "site-card is-reference";
+
+  const badge = document.createElement("span");
+  badge.className = "reference-badge";
+  badge.textContent = "📌 참고";
+  card.appendChild(badge);
+
+  const name = document.createElement("h3");
+  name.className = "card-name";
+  name.textContent = ref.name;
+  card.appendChild(name);
+
+  const summary = document.createElement("ul");
+  summary.className = "card-summary";
+  for (const line of ref.blurb) {
+    const li = document.createElement("li");
+    li.textContent = line;
+    summary.appendChild(li);
+  }
+  card.appendChild(summary);
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+  const ttsBtn = document.createElement("button");
+  ttsBtn.className = "btn btn-secondary";
+  ttsBtn.type = "button";
+  ttsBtn.textContent = "🔊 읽어주기";
+  ttsBtn.addEventListener("click", () => handlers.onPlayTts(ref));
+  actions.appendChild(ttsBtn);
+  card.appendChild(actions);
+
+  return card;
+}
+
 export function renderCards(container, mode, sites, progress, handlers) {
   container.innerHTML = "";
+  const references = REFERENCE_SITES[mode] || [];
+
   for (const site of sites) {
     const state = getSiteState(progress, site.id);
     container.appendChild(buildCard(site, state, handlers));
+
+    for (const ref of references.filter((r) => r.afterSiteId === site.id)) {
+      container.appendChild(buildReferenceCard(ref, handlers));
+    }
   }
 }

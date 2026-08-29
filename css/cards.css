@@ -1,8 +1,8 @@
 .card-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.9rem;
-  padding: 1rem 0 2rem;
+  gap: 1rem;
+  padding: 1.1rem 0 2rem;
 }
 
 @media (min-width: 560px) {
@@ -14,15 +14,15 @@
 .site-card {
   position: relative;
   background: var(--card-bg);
-  border: 2px solid var(--purple);
-  border-radius: 16px;
-  padding: 1rem;
-  box-shadow: 0 6px 16px var(--shadow);
-  overflow: hidden;
+  border: 4px solid var(--lavender);
+  border-radius: 24px;
+  padding: 1.1rem;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.06), 0 10px 20px var(--shadow);
 }
 
 .site-card.is-locked {
-  border-color: #444;
+  border-color: #d9d3ec;
+  background: #f5f2ff;
 }
 
 .site-card.is-unlocked {
@@ -30,25 +30,27 @@
 }
 
 .site-card.is-stamped {
-  border-color: var(--teal);
+  border-color: var(--mint);
+}
+
+.site-card.is-reference {
+  border-color: var(--orange);
+  border-style: dashed;
+  background: #fff8ee;
 }
 
 .card-silhouette {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
-  background: #000;
-  color: var(--cream);
-  font-size: 1.6rem;
-  font-weight: 900;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--grape), var(--hot-pink));
+  color: #fff;
+  font-family: "Jua", sans-serif;
+  font-size: 1.8rem;
   margin-bottom: 0.6rem;
-}
-
-.site-card.is-locked .card-silhouette {
-  background: #000;
 }
 
 .site-card:not(.is-locked) .card-silhouette {
@@ -56,25 +58,28 @@
 }
 
 .card-name {
-  font-size: 1.05rem;
-  margin: 0 0 0.3rem;
+  font-size: 1.1rem;
+  margin: 0 0 0.35rem;
+  color: var(--grape);
 }
 
 .site-card.is-locked .card-name {
-  color: #888;
+  color: #a99fc4;
 }
 
 .card-quest {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--orange);
+  font-weight: 700;
   margin: 0 0 0.7rem;
 }
 
 .card-photo {
   width: 100%;
-  border-radius: 10px;
+  border-radius: 16px;
   overflow: hidden;
   margin-bottom: 0.7rem;
+  border: 3px solid var(--mint);
 }
 
 .card-photo img {
@@ -85,10 +90,10 @@
 
 .card-summary {
   margin: 0 0 0.8rem;
-  padding-left: 1.1rem;
-  font-size: 0.85rem;
-  color: var(--cream);
-  line-height: 1.5;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.55;
 }
 
 .card-actions {
@@ -115,10 +120,22 @@
   position: absolute;
   top: 0.7rem;
   right: 0.7rem;
-  background: var(--teal);
-  color: var(--bg-deep);
+  background: var(--mint);
+  color: #06553d;
+  font-family: "Jua", sans-serif;
   font-size: 0.75rem;
-  font-weight: 800;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #1fae82;
+}
+
+.reference-badge {
+  display: inline-block;
+  background: var(--orange);
+  color: #fff;
+  font-family: "Jua", sans-serif;
+  font-size: 0.72rem;
   padding: 0.25rem 0.55rem;
   border-radius: 999px;
+  margin-bottom: 0.5rem;
 }

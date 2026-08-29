@@ -9,8 +9,8 @@ def draw_icon(size: int) -> Image.Image:
     cx = cy = size / 2
     r = size * 0.46
 
-    # 배경 원 (레트로 그라데이션 느낌: 동심원으로 색상 단계화)
-    colors = ["#2b1055", "#7597de", "#ffb703", "#fb8500"]
+    # 배경 원 (밝고 화사한 동심원 그라데이션)
+    colors = ["#6ec9ff", "#c9a8ff", "#ff9dcf", "#ffd93d"]
     steps = len(colors)
     for i, hexcol in enumerate(colors):
         ratio = 1 - i / steps
@@ -28,8 +28,8 @@ def draw_icon(size: int) -> Image.Image:
     # 보물지도 X 마커
     x_size = r * 0.22
     lw = max(3, size // 25)
-    d.line([cx - x_size, cy + r * 0.15 - x_size, cx + x_size, cy + r * 0.15 + x_size], fill="#ff4d4d", width=lw)
-    d.line([cx - x_size, cy + r * 0.15 + x_size, cx + x_size, cy + r * 0.15 - x_size], fill="#ff4d4d", width=lw)
+    d.line([cx - x_size, cy + r * 0.15 - x_size, cx + x_size, cy + r * 0.15 + x_size], fill="#ff4f9a", width=lw)
+    d.line([cx - x_size, cy + r * 0.15 + x_size, cx + x_size, cy + r * 0.15 - x_size], fill="#ff4f9a", width=lw)
 
     return img
 
