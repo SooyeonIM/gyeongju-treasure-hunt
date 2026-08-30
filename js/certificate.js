@@ -150,11 +150,8 @@ function dataUrlToBlob(dataUrl) {
   return new Blob([bytes], { type: mime });
 }
 
-export async function downloadCanvasAsImage(canvas, filename) {
-  // toDataURL은 동기 호출이라, 버튼 클릭의 사용자 제스처가 살아있는 상태에서
-  // navigator.share를 호출할 수 있다. canvas.toBlob(비동기)로 감싸면 그 사이에
-  // 제스처가 끊겨 iOS 등에서 공유 시트가 조용히 실패하고 아무것도 저장되지 않는다.
-  const blob = dataUrlToBlob(canvas.toDataURL("image/png"));
+export async function shareOrDownloadDataUrl(dataUrl, filename) {
+  const blob = dataUrlToBlob(dataUrl);
   const file = new File([blob], filename, { type: "image/png" });
 
   if (navigator.canShare && navigator.canShare({ files: [file] })) {

@@ -252,6 +252,14 @@ main {
   height: auto;
   border-radius: 14px;
   margin: 0.4rem 0;
+  background: #fffdf6;
+  min-height: 160px;
+}
+
+.cert-hint {
+  font-size: 0.78rem;
+  color: #8a5cff;
+  margin: 0.2rem 0 0.4rem;
 }
 
 .cert-actions {
