@@ -4,8 +4,9 @@
 // 경주월드(출발)와 황남빵(도착)은 하차/게임 대상이 아니라 목록에서 제외했습니다.
 // referencePhoto가 있는 장소는 스탬프 완료 후 "실제 사진 보기" 버튼이 뜬다.
 // (버스 반대쪽 창가라 못 봤거나, 대충 아무 사진이나 인증한 경우 실제 모습을 보여주기 위함)
-// 사진은 모두 위키미디어 공용(Wikimedia Commons)의 자유 이용 라이선스 이미지.
-// 황룡원·사직실내수영장은 공용에 적당한 사진이 없어 버튼이 뜨지 않는다.
+// 사진은 대부분 위키미디어 공용(Wikimedia Commons)의 자유 이용 라이선스 이미지이고,
+// 사직야구장·사직실내수영장은 직접 촬영한 사진으로 교체했다.
+// 황룡원은 아직 적당한 사진이 없어 버튼이 뜨지 않는다.
 export const SITES = {
   test: [
     {
@@ -29,6 +30,7 @@ export const SITES = {
       lat: 35.1928983,
       lng: 129.0644018,
       unlockRadiusM: 200,
+      referencePhoto: "photos/sajik-swimming.jpg",
       directionHint: "오른쪽! 파란색 지붕의 수영장 건물을 찾아라",
       quest: "파란 지붕이 잘 보이는 각도에서 인증샷을 찍어보자.",
       summary3Lines: [

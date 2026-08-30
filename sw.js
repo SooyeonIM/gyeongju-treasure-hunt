@@ -1,4 +1,4 @@
-const CACHE_NAME = "treasure-hunt-v3";
+const CACHE_NAME = "treasure-hunt-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -28,6 +28,7 @@ const APP_SHELL = [
   "./photos/bunhwangsa.jpg",
   "./photos/gyeongju-tower.jpg",
   "./photos/cheomseongdae.jpg",
+  "./photos/sajik-swimming.jpg",
 ];
 
 self.addEventListener("install", (event) => {
