@@ -37,6 +37,11 @@
     <p id="distance-text" class="distance-text">보물까지 거리 확인 중...</p>
   </section>
 
+  <div id="completion-banner" class="completion-banner hidden">
+    <p>🎉 모든 보물을 찾았어요!</p>
+    <button id="completion-cert-btn" class="btn btn-primary">🏆 수료증 만들기</button>
+  </div>
+
   <section class="card-grid" id="card-grid" aria-label="유적지 도감"></section>
 </main>
 
@@ -57,6 +62,18 @@
     <img id="photo-popup-img" class="popup-photo" alt="" />
     <p class="popup-photo-credit">사진: 위키미디어 공용</p>
     <button id="photo-popup-close" class="btn btn-primary">닫기</button>
+  </div>
+</div>
+
+<div id="certificate-popup" class="popup hidden" role="dialog" aria-modal="true">
+  <div class="popup-box popup-box-cert">
+    <p class="popup-eyebrow">완주 축하해요!</p>
+    <input id="cert-name-input" class="cert-name-input" type="text" maxlength="12" placeholder="이름을 적어주세요" />
+    <canvas id="cert-canvas" class="cert-canvas"></canvas>
+    <div class="cert-actions">
+      <button id="cert-save-btn" class="btn btn-secondary">🖼️ 이미지로 저장</button>
+      <button id="cert-close-btn" class="btn btn-ghost">닫기</button>
+    </div>
   </div>
 </div>
 

@@ -199,3 +199,67 @@ main {
   color: #8b7fb0;
   margin: 0 0 1.1rem;
 }
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+}
+
+.completion-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  background: linear-gradient(135deg, #fff3b0, #ffd3ea);
+  border: 3px dashed var(--hot-pink);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.completion-banner.hidden {
+  display: none;
+}
+
+.completion-banner p {
+  font-family: "Jua", sans-serif;
+  color: var(--hot-pink);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.popup-box-cert {
+  max-width: 420px;
+}
+
+.cert-name-input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin: 0.6rem 0;
+  border: 3px solid var(--grape);
+  border-radius: 12px;
+  font-family: "Gowun Dodum", sans-serif;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.cert-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  margin: 0.4rem 0;
+}
+
+.cert-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.cert-actions .btn {
+  flex: 1;
+}

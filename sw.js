@@ -1,4 +1,4 @@
-const CACHE_NAME = "treasure-hunt-v4";
+const CACHE_NAME = "treasure-hunt-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -16,6 +16,8 @@ const APP_SHELL = [
   "./js/tts.js",
   "./js/cooldown.js",
   "./js/render.js",
+  "./js/confetti.js",
+  "./js/certificate.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
@@ -29,6 +31,7 @@ const APP_SHELL = [
   "./photos/gyeongju-tower.jpg",
   "./photos/cheomseongdae.jpg",
   "./photos/sajik-swimming.jpg",
+  "./photos/hwangnyongwon.jpg",
 ];
 
 self.addEventListener("install", (event) => {

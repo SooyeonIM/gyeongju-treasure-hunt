@@ -1,6 +1,20 @@
 import { getSiteState } from "./stamp.js";
 import { REFERENCE_SITES } from "./data/sites.js";
 
+function createHiddenPhotoInput(onFile) {
+  const input = document.createElement("input");
+  input.className = "photo-input";
+  input.type = "file";
+  input.accept = "image/*";
+  input.capture = "environment";
+  input.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) onFile(file);
+    e.target.value = "";
+  });
+  return input;
+}
+
 function buildCard(site, state, handlers) {
   const card = document.createElement("article");
   const cls = state.stamped ? "is-stamped" : state.unlocked ? "is-unlocked" : "is-locked";
@@ -43,9 +57,19 @@ function buildCard(site, state, handlers) {
     }
     card.appendChild(summary);
 
-    const badge = document.createElement("span");
+    const retakeInput = createHiddenPhotoInput((file) => handlers.onPhotoSelected(site, file));
+    card.appendChild(retakeInput);
+
+    const badge = document.createElement("button");
     badge.className = "stamp-badge";
+    badge.type = "button";
     badge.textContent = "✅ 스탬프 완료";
+    badge.title = "눌러서 사진 다시 찍기";
+    badge.addEventListener("click", () => {
+      if (confirm("사진을 다시 촬영하시겠습니까?")) {
+        retakeInput.click();
+      }
+    });
     card.appendChild(badge);
   }
 
@@ -72,17 +96,7 @@ function buildCard(site, state, handlers) {
     const photoLabel = document.createElement("label");
     photoLabel.className = "btn btn-primary";
     photoLabel.textContent = "📷 사진 인증";
-    const photoInput = document.createElement("input");
-    photoInput.className = "photo-input";
-    photoInput.type = "file";
-    photoInput.accept = "image/*";
-    photoInput.capture = "environment";
-    photoInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (file) handlers.onPhotoSelected(site, file);
-      e.target.value = "";
-    });
-    photoLabel.appendChild(photoInput);
+    photoLabel.appendChild(createHiddenPhotoInput((file) => handlers.onPhotoSelected(site, file)));
     actions.appendChild(photoLabel);
   } else {
     const manualBtn = document.createElement("button");

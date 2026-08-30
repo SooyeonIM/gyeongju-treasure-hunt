@@ -1,11 +1,15 @@
 import { SITES } from "./data/sites.js";
 import { startWatching } from "./geolocation.js";
-import { loadProgress, markUnlocked, markStamped } from "./stamp.js";
+import { loadProgress, markUnlocked, markStamped, getSiteState } from "./stamp.js";
 import { evaluatePosition } from "./unlock.js";
 import { renderCards } from "./render.js";
 import { resizeImageToDataUrl } from "./camera.js";
 import { speak } from "./tts.js";
 import * as radar from "./radar.js";
+import { launchConfetti } from "./confetti.js";
+import { drawCertificate, downloadCanvasAsImage } from "./certificate.js";
+
+const MODE_LABELS = { test: "부산 테스트", gyeongju: "경주 실전" };
 
 const cardGrid = document.getElementById("card-grid");
 const popup = document.getElementById("unlock-popup");
@@ -18,6 +22,13 @@ const photoPopup = document.getElementById("photo-popup");
 const photoPopupTitle = document.getElementById("photo-popup-title");
 const photoPopupImg = document.getElementById("photo-popup-img");
 const photoPopupClose = document.getElementById("photo-popup-close");
+const completionBanner = document.getElementById("completion-banner");
+const completionCertBtn = document.getElementById("completion-cert-btn");
+const certPopup = document.getElementById("certificate-popup");
+const certNameInput = document.getElementById("cert-name-input");
+const certCanvas = document.getElementById("cert-canvas");
+const certSaveBtn = document.getElementById("cert-save-btn");
+const certCloseBtn = document.getElementById("cert-close-btn");
 
 let mode = "test";
 let progress = loadProgress(mode);
@@ -33,6 +44,7 @@ const handlers = {
     const dataUrl = await resizeImageToDataUrl(file);
     progress = markStamped(mode, progress, site.id, dataUrl);
     refresh();
+    checkCompletion();
   },
   onPlayTts(site) {
     const lines = site.summary3Lines || site.blurb || [];
@@ -53,6 +65,56 @@ photoPopupClose.addEventListener("click", () => {
 function refresh() {
   renderCards(cardGrid, mode, SITES[mode], progress, handlers);
 }
+
+function isModeComplete() {
+  return SITES[mode].every((site) => getSiteState(progress, site.id).stamped);
+}
+
+function certifiedFlagKey() {
+  return `treasure_certified_${mode}`;
+}
+
+async function openCertificate() {
+  const savedName = localStorage.getItem("treasure_cert_name") || "";
+  certNameInput.value = savedName;
+  await redrawCertificate();
+  certPopup.classList.remove("hidden");
+}
+
+async function redrawCertificate() {
+  await drawCertificate(certCanvas, {
+    name: certNameInput.value.trim(),
+    modeName: MODE_LABELS[mode],
+    siteCount: SITES[mode].length,
+    date: new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" }),
+  });
+}
+
+function checkCompletion() {
+  const complete = isModeComplete();
+  completionBanner.classList.toggle("hidden", !complete);
+
+  if (complete && !localStorage.getItem(certifiedFlagKey())) {
+    localStorage.setItem(certifiedFlagKey(), "1");
+    launchConfetti();
+    openCertificate();
+  }
+}
+
+certNameInput.addEventListener("input", () => {
+  localStorage.setItem("treasure_cert_name", certNameInput.value.trim());
+  redrawCertificate();
+});
+
+completionCertBtn.addEventListener("click", () => openCertificate());
+
+certSaveBtn.addEventListener("click", () => {
+  downloadCanvasAsImage(certCanvas, `보물찾기_수료증_${mode}.png`);
+});
+
+certCloseBtn.addEventListener("click", () => {
+  certPopup.classList.add("hidden");
+});
 
 function enqueuePopup(site) {
   popupQueue.push(site);
@@ -81,6 +143,7 @@ function switchMode(newMode) {
   popupQueue = [];
   popup.classList.add("hidden");
   photoPopup.classList.add("hidden");
+  certPopup.classList.add("hidden");
   tabButtons.forEach((btn) => {
     const isActive = btn.dataset.mode === mode;
     btn.classList.toggle("is-active", isActive);
@@ -88,6 +151,7 @@ function switchMode(newMode) {
   });
   radar.showGpsWaiting();
   refresh();
+  checkCompletion();
 }
 
 tabButtons.forEach((btn) => {
