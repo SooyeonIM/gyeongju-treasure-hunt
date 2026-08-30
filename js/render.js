@@ -37,6 +37,9 @@ function buildCard(site, state, handlers) {
     card.appendChild(quest);
   }
 
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
   if (state.stamped) {
     if (state.photoDataUrl) {
       const photoWrap = document.createElement("div");
@@ -60,23 +63,11 @@ function buildCard(site, state, handlers) {
     const retakeInput = createHiddenPhotoInput((file) => handlers.onPhotoSelected(site, file));
     card.appendChild(retakeInput);
 
-    const badge = document.createElement("button");
+    const badge = document.createElement("span");
     badge.className = "stamp-badge";
-    badge.type = "button";
     badge.textContent = "✅ 스탬프 완료";
-    badge.title = "눌러서 사진 다시 찍기";
-    badge.addEventListener("click", () => {
-      if (confirm("사진을 다시 촬영하시겠습니까?")) {
-        retakeInput.click();
-      }
-    });
     card.appendChild(badge);
-  }
 
-  const actions = document.createElement("div");
-  actions.className = "card-actions";
-
-  if (state.stamped) {
     const ttsBtn = document.createElement("button");
     ttsBtn.className = "btn btn-secondary";
     ttsBtn.type = "button";
@@ -92,6 +83,17 @@ function buildCard(site, state, handlers) {
       photoBtn.addEventListener("click", () => handlers.onViewRealPhoto(site));
       actions.appendChild(photoBtn);
     }
+
+    const retakeBtn = document.createElement("button");
+    retakeBtn.className = "btn btn-ghost";
+    retakeBtn.type = "button";
+    retakeBtn.textContent = "🔁 다시 촬영하기";
+    retakeBtn.addEventListener("click", () => {
+      if (confirm("사진을 다시 촬영하시겠습니까?")) {
+        retakeInput.click();
+      }
+    });
+    actions.appendChild(retakeBtn);
   } else if (state.unlocked) {
     const photoLabel = document.createElement("label");
     photoLabel.className = "btn btn-primary";
