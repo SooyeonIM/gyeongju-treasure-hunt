@@ -21,8 +21,8 @@ export const SITES = {
     {
       id: "sajik-swimming",
       name: "사직실내수영장",
-      lat: 35.1955,
-      lng: 129.0600,
+      lat: 35.1928983,
+      lng: 129.0644018,
       unlockRadiusM: 200,
       directionHint: "오른쪽! 파란색 지붕의 수영장 건물을 찾아라",
       quest: "파란 지붕이 잘 보이는 각도에서 인증샷을 찍어보자.",
@@ -37,8 +37,8 @@ export const SITES = {
     {
       id: "hwangnyongwon",
       name: "황룡원",
-      lat: 35.8381043,
-      lng: 129.2899589,
+      lat: 35.8367794,
+      lng: 129.2898763,
       unlockRadiusM: 200,
       directionHint: "왼쪽! 탑처럼 생긴 뾰족한 건물을 찾아라",
       quest: "한옥 지붕이 겹겹이 보이는 각도로 인증샷을 찍어보자.",
@@ -79,8 +79,8 @@ export const SITES = {
     {
       id: "hwangnyongsaji",
       name: "황룡사지",
-      lat: 35.78889,
-      lng: 129.22667,
+      lat: 35.8370317,
+      lng: 129.2326749,
       unlockRadiusM: 200,
       directionHint: "왼쪽! 주춧돌만 남은 넓은 빈 터를 찾아라",
       quest: "남아 있는 주춧돌 앞에서 인증샷을 찍어보자.",
