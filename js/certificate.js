@@ -138,37 +138,3 @@ export async function drawCertificate(canvas, { name, modeName, siteCount, date,
   ctx.fillStyle = "#ff9d3d";
   ctx.fillText("경주 보물탐지기 발급", CANVAS_W / 2, GRID_Y + GRID_H + 180);
 }
-
-function dataUrlToBlob(dataUrl) {
-  const [header, base64] = dataUrl.split(",");
-  const mime = header.match(/:(.*?);/)[1];
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return new Blob([bytes], { type: mime });
-}
-
-export async function shareOrDownloadDataUrl(dataUrl, filename) {
-  const blob = dataUrlToBlob(dataUrl);
-  const file = new File([blob], filename, { type: "image/png" });
-
-  if (navigator.canShare && navigator.canShare({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file], title: filename });
-      return;
-    } catch {
-      /* 공유 취소/실패 시 아래 다운로드 방식으로 대체 */
-    }
-  }
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}

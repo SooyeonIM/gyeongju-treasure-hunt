@@ -7,7 +7,7 @@ import { resizeImageToDataUrl } from "./camera.js";
 import { speak } from "./tts.js";
 import * as radar from "./radar.js";
 import { launchConfetti } from "./confetti.js";
-import { drawCertificate, shareOrDownloadDataUrl } from "./certificate.js";
+import { drawCertificate } from "./certificate.js";
 
 const MODE_LABELS = { test: "부산 테스트", gyeongju: "경주 실전" };
 
@@ -27,10 +27,8 @@ const completionCertBtn = document.getElementById("completion-cert-btn");
 const certPopup = document.getElementById("certificate-popup");
 const certNameInput = document.getElementById("cert-name-input");
 const certPreviewImg = document.getElementById("cert-preview-img");
-const certSaveBtn = document.getElementById("cert-save-btn");
 const certCloseBtn = document.getElementById("cert-close-btn");
 const certDrawCanvas = document.createElement("canvas");
-let lastCertDataUrl = "";
 
 let mode = "test";
 let progress = loadProgress(mode);
@@ -96,8 +94,7 @@ async function redrawCertificate() {
     photoDataUrls,
   });
 
-  lastCertDataUrl = certDrawCanvas.toDataURL("image/png");
-  certPreviewImg.src = lastCertDataUrl;
+  certPreviewImg.src = certDrawCanvas.toDataURL("image/png");
 }
 
 function checkCompletion() {
@@ -117,12 +114,6 @@ certNameInput.addEventListener("input", () => {
 });
 
 completionCertBtn.addEventListener("click", () => openCertificate());
-
-certSaveBtn.addEventListener("click", () => {
-  if (lastCertDataUrl) {
-    shareOrDownloadDataUrl(lastCertDataUrl, `보물찾기_수료증_${mode}.png`);
-  }
-});
 
 certCloseBtn.addEventListener("click", () => {
   certPopup.classList.add("hidden");
