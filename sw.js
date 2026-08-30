@@ -1,4 +1,4 @@
-const CACHE_NAME = "treasure-hunt-v2";
+const CACHE_NAME = "treasure-hunt-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -19,6 +19,15 @@ const APP_SHELL = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
+  "./photos/hwangnyongsaji.jpg",
+  "./photos/gyeongju-museum.jpg",
+  "./photos/donggung-wolji.jpg",
+  "./photos/daereungwon.jpg",
+  "./photos/donggungwon.jpg",
+  "./photos/sajik-baseball.jpg",
+  "./photos/bunhwangsa.jpg",
+  "./photos/gyeongju-tower.jpg",
+  "./photos/cheomseongdae.jpg",
 ];
 
 self.addEventListener("install", (event) => {

@@ -181,3 +181,21 @@ main {
   color: var(--ink);
   margin: 0 0 1.2rem;
 }
+
+.popup-box-photo {
+  border-color: var(--mint);
+}
+
+.popup-photo {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  margin: 0.8rem 0;
+  border: 3px solid var(--mint);
+}
+
+.popup-photo-credit {
+  font-size: 0.75rem;
+  color: #8b7fb0;
+  margin: 0 0 1.1rem;
+}

@@ -59,6 +59,15 @@ function buildCard(site, state, handlers) {
     ttsBtn.textContent = "🔊 읽어주기";
     ttsBtn.addEventListener("click", () => handlers.onPlayTts(site));
     actions.appendChild(ttsBtn);
+
+    if (site.referencePhoto) {
+      const photoBtn = document.createElement("button");
+      photoBtn.className = "btn btn-ghost";
+      photoBtn.type = "button";
+      photoBtn.textContent = "🖼️ 실제 사진 보기";
+      photoBtn.addEventListener("click", () => handlers.onViewRealPhoto(site));
+      actions.appendChild(photoBtn);
+    }
   } else if (state.unlocked) {
     const photoLabel = document.createElement("label");
     photoLabel.className = "btn btn-primary";
@@ -119,6 +128,16 @@ function buildReferenceCard(ref, handlers) {
   ttsBtn.textContent = "🔊 읽어주기";
   ttsBtn.addEventListener("click", () => handlers.onPlayTts(ref));
   actions.appendChild(ttsBtn);
+
+  if (ref.referencePhoto) {
+    const photoBtn = document.createElement("button");
+    photoBtn.className = "btn btn-ghost";
+    photoBtn.type = "button";
+    photoBtn.textContent = "🖼️ 실제 사진 보기";
+    photoBtn.addEventListener("click", () => handlers.onViewRealPhoto(ref));
+    actions.appendChild(photoBtn);
+  }
+
   card.appendChild(actions);
 
   return card;

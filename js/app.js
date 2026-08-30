@@ -14,6 +14,10 @@ const popupDirection = document.getElementById("popup-direction");
 const popupQuest = document.getElementById("popup-quest");
 const popupClose = document.getElementById("popup-close");
 const tabButtons = document.querySelectorAll(".mode-tab");
+const photoPopup = document.getElementById("photo-popup");
+const photoPopupTitle = document.getElementById("photo-popup-title");
+const photoPopupImg = document.getElementById("photo-popup-img");
+const photoPopupClose = document.getElementById("photo-popup-close");
 
 let mode = "test";
 let progress = loadProgress(mode);
@@ -34,7 +38,17 @@ const handlers = {
     const lines = site.summary3Lines || site.blurb || [];
     speak(`${site.name}. ${lines.join(" ")}`);
   },
+  onViewRealPhoto(site) {
+    photoPopupTitle.textContent = site.name;
+    photoPopupImg.src = site.referencePhoto;
+    photoPopupImg.alt = `${site.name} 실제 사진`;
+    photoPopup.classList.remove("hidden");
+  },
 };
+
+photoPopupClose.addEventListener("click", () => {
+  photoPopup.classList.add("hidden");
+});
 
 function refresh() {
   renderCards(cardGrid, mode, SITES[mode], progress, handlers);
@@ -66,6 +80,7 @@ function switchMode(newMode) {
   progress = loadProgress(mode);
   popupQueue = [];
   popup.classList.add("hidden");
+  photoPopup.classList.add("hidden");
   tabButtons.forEach((btn) => {
     const isActive = btn.dataset.mode === mode;
     btn.classList.toggle("is-active", isActive);
