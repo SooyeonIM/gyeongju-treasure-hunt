@@ -139,27 +139,39 @@ export async function drawCertificate(canvas, { name, modeName, siteCount, date,
   ctx.fillText("경주 보물탐지기 발급", CANVAS_W / 2, GRID_Y + GRID_H + 180);
 }
 
-export function downloadCanvasAsImage(canvas, filename) {
-  canvas.toBlob(async (blob) => {
-    if (!blob) return;
+function dataUrlToBlob(dataUrl) {
+  const [header, base64] = dataUrl.split(",");
+  const mime = header.match(/:(.*?);/)[1];
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new Blob([bytes], { type: mime });
+}
 
-    const file = new File([blob], filename, { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({ files: [file], title: filename });
-        return;
-      } catch {
-        /* 공유 취소/실패 시 아래 다운로드 방식으로 대체 */
-      }
+export async function downloadCanvasAsImage(canvas, filename) {
+  // toDataURL은 동기 호출이라, 버튼 클릭의 사용자 제스처가 살아있는 상태에서
+  // navigator.share를 호출할 수 있다. canvas.toBlob(비동기)로 감싸면 그 사이에
+  // 제스처가 끊겨 iOS 등에서 공유 시트가 조용히 실패하고 아무것도 저장되지 않는다.
+  const blob = dataUrlToBlob(canvas.toDataURL("image/png"));
+  const file = new File([blob], filename, { type: "image/png" });
+
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: filename });
+      return;
+    } catch {
+      /* 공유 취소/실패 시 아래 다운로드 방식으로 대체 */
     }
+  }
 
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  }, "image/png");
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
 }
