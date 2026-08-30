@@ -82,11 +82,16 @@ async function openCertificate() {
 }
 
 async function redrawCertificate() {
+  const photoDataUrls = SITES[mode]
+    .map((site) => getSiteState(progress, site.id).photoDataUrl)
+    .filter(Boolean);
+
   await drawCertificate(certCanvas, {
     name: certNameInput.value.trim(),
     modeName: MODE_LABELS[mode],
     siteCount: SITES[mode].length,
     date: new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" }),
+    photoDataUrls,
   });
 }
 

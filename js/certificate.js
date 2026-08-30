@@ -1,5 +1,10 @@
 const CANVAS_W = 1200;
 const CANVAS_H = 800;
+const GRID_X = 100;
+const GRID_Y = 210;
+const GRID_W = CANVAS_W - GRID_X * 2;
+const GRID_H = 300;
+const GRID_GAP = 14;
 
 function roundedRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -11,7 +16,70 @@ function roundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-export async function drawCertificate(canvas, { name, modeName, siteCount, date }) {
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+function drawCoverImage(ctx, img, x, y, w, h) {
+  const imgRatio = img.width / img.height;
+  const boxRatio = w / h;
+  let sx, sy, sw, sh;
+  if (imgRatio > boxRatio) {
+    sh = img.height;
+    sw = sh * boxRatio;
+    sy = 0;
+    sx = (img.width - sw) / 2;
+  } else {
+    sw = img.width;
+    sh = sw / boxRatio;
+    sx = 0;
+    sy = (img.height - sh) / 2;
+  }
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+}
+
+async function drawPhotoGrid(ctx, photoDataUrls) {
+  if (photoDataUrls.length === 0) return;
+
+  const images = await Promise.all(photoDataUrls.map((src) => loadImage(src).catch(() => null)));
+  const valid = images.filter(Boolean);
+  if (valid.length === 0) return;
+
+  const cols = valid.length <= 3 ? valid.length : 4;
+  const rows = Math.ceil(valid.length / cols);
+  const cellW = (GRID_W - GRID_GAP * (cols - 1)) / cols;
+  const cellH = Math.min(cellW * 0.75, (GRID_H - GRID_GAP * (rows - 1)) / rows);
+  const gridActualH = cellH * rows + GRID_GAP * (rows - 1);
+  const startY = GRID_Y + (GRID_H - gridActualH) / 2;
+
+  valid.forEach((img, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const rowCount = row === rows - 1 ? valid.length - cols * (rows - 1) : cols;
+    const rowW = cellW * rowCount + GRID_GAP * (rowCount - 1);
+    const rowStartX = GRID_X + (GRID_W - rowW) / 2;
+    const x = rowStartX + col * (cellW + GRID_GAP);
+    const y = startY + row * (cellH + GRID_GAP);
+
+    ctx.save();
+    roundedRect(ctx, x, y, cellW, cellH, 10);
+    ctx.clip();
+    drawCoverImage(ctx, img, x, y, cellW, cellH);
+    ctx.restore();
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 4;
+    roundedRect(ctx, x, y, cellW, cellH, 10);
+    ctx.stroke();
+  });
+}
+
+export async function drawCertificate(canvas, { name, modeName, siteCount, date, photoDataUrls = [] }) {
   if (document.fonts && document.fonts.ready) {
     await document.fonts.ready;
   }
@@ -40,32 +108,35 @@ export async function drawCertificate(canvas, { name, modeName, siteCount, date 
 
   ctx.textAlign = "center";
 
-  ctx.font = "60px Jua, sans-serif";
+  ctx.font = "48px Jua, sans-serif";
   ctx.fillStyle = "#ff4f9a";
-  ctx.fillText("🏆 보물찾기 완주 수료증 🏆", CANVAS_W / 2, 190);
-
-  ctx.font = "28px Jua, sans-serif";
-  ctx.fillStyle = "#8a5cff";
-  ctx.fillText(modeName, CANVAS_W / 2, 240);
-
-  ctx.font = "44px Jua, sans-serif";
-  ctx.fillStyle = "#4a3b78";
-  ctx.fillText(`${name || "이름 없음"}`, CANVAS_W / 2, 380);
-
-  ctx.font = "26px 'Gowun Dodum', sans-serif";
-  ctx.fillStyle = "#4a3b78";
-  ctx.fillText(`위 어린이는 보물 ${siteCount}곳을 모두 찾아냈음을 증명합니다.`, CANVAS_W / 2, 450);
-
-  ctx.font = "22px 'Gowun Dodum', sans-serif";
-  ctx.fillStyle = "#7a6fa0";
-  ctx.fillText(date, CANVAS_W / 2, 640);
+  ctx.fillText("🏆 보물찾기 완주 수료증 🏆", CANVAS_W / 2, 130);
 
   ctx.font = "24px Jua, sans-serif";
-  ctx.fillStyle = "#ff9d3d";
-  ctx.fillText("경주 보물탐지기 발급", CANVAS_W / 2, 690);
+  ctx.fillStyle = "#8a5cff";
+  ctx.fillText(modeName, CANVAS_W / 2, 168);
 
-  ctx.font = "48px sans-serif";
-  ctx.fillText("✨🗺️✨", CANVAS_W / 2, 320);
+  await drawPhotoGrid(ctx, photoDataUrls);
+
+  ctx.font = "38px Jua, sans-serif";
+  ctx.fillStyle = "#4a3b78";
+  ctx.fillText(`${name || "이름 없음"}`, CANVAS_W / 2, GRID_Y + GRID_H + 55);
+
+  ctx.font = "24px 'Gowun Dodum', sans-serif";
+  ctx.fillStyle = "#4a3b78";
+  ctx.fillText(
+    `위 어린이는 보물 ${siteCount}곳을 모두 찾아냈음을 증명합니다.`,
+    CANVAS_W / 2,
+    GRID_Y + GRID_H + 95
+  );
+
+  ctx.font = "20px 'Gowun Dodum', sans-serif";
+  ctx.fillStyle = "#7a6fa0";
+  ctx.fillText(date, CANVAS_W / 2, GRID_Y + GRID_H + 145);
+
+  ctx.font = "22px Jua, sans-serif";
+  ctx.fillStyle = "#ff9d3d";
+  ctx.fillText("경주 보물탐지기 발급", CANVAS_W / 2, GRID_Y + GRID_H + 180);
 }
 
 export function downloadCanvasAsImage(canvas, filename) {
